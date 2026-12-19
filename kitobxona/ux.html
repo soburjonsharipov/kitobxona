@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UX hujjatlar — KitobXona</title>
+  <meta name="description" content="KitobXona loyihasining UX strategiyasi, tadqiqot, persona, user story, user flow, wireframe va usability test hujjatlari.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5/index.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/docs.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Asosiy kontentga o'tish</a>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M9 7h6"/></svg></span><span>Kitob<b>Xona</b></span></a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menyuni ochish/yopish">
+      <label for="nav-toggle" class="hamburger" aria-hidden="true"><span></span></label>
+      <nav class="main-nav" aria-label="Asosiy menyu">
+        <ul>
+          <li><a href="index.html">Ilova</a></li>
+          <li><a href="ux.html" aria-current="page">UX hujjatlar</a></li>
+          <li><a href="design.html">Dizayn tizimi</a></li>
+          <li><a href="react.html">React versiya</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- E03: breadcrumbs — nav + ol + aria-current -->
+    <nav class="breadcrumbs" aria-label="Siz shu yerdasiz">
+      <ol>
+        <li><a href="index.html">Bosh sahifa</a></li>
+        <li><a href="ux.html">Hujjatlar</a></li>
+        <li><span aria-current="page">UX hujjatlar</span></li>
+      </ol>
+    </nav>
+
+    <div class="doc-layout">
+      <aside class="toc" aria-label="Mundarija">
+        <ol>
+          <li><a href="#strategiya">1.1 UX-strategiya</a></li>
+          <li><a href="#ucd">1.2 UCD jarayoni</a></li>
+          <li><a href="#tamoyil">1.3 7 tamoyil</a></li>
+          <li><a href="#tadqiqot">2.1 Tadqiqot</a></li>
+          <li><a href="#persona">2.2 Persona</a></li>
+          <li><a href="#story">2.3 User story</a></li>
+          <li><a href="#prototip">3.1 Prototip</a></li>
+          <li><a href="#flow">3.2 User flow</a></li>
+          <li><a href="#wireframe">3.3 Wireframe</a></li>
+          <li><a href="#frontend">10.1 UX + Front-end</a></li>
+          <li><a href="#a11y">9.2 Lighthouse, WAVE</a></li>
+          <li><a href="#test">10.2 Testlash</a></li>
+          <li><a href="#xarita">Mavzular xaritasi</a></li>
+        </ol>
+      </aside>
+
+      <main id="main">
+        <header>
+          <p class="eyebrow">Loyiha hujjatlari</p>
+          <h1>KitobXona: tadqiqotdan testgacha</h1>
+          <p class="lead">Bu sahifa ilovaning "nega shunday qilingan?" degan savoliga javob beradi. Har bir bo'lim chorak davomida o'tilgan mavzuga bog'langan.</p>
+        </header>
+
+        <!-- 1.1 -->
+        <section class="doc-section" id="strategiya" aria-labelledby="h-strat">
+          <h2 id="h-strat"><span class="tag">1.1</span>UX-strategiya: Vizion → Maqsad/KPI → Reja</h2>
+          <div class="panel" style="margin-bottom:var(--s-4)">
+            <p class="eyebrow">Vizion</p>
+            <p style="font:600 var(--fs-xl)/1.3 var(--font-display);margin:0">"Har bir o'quvchi kerakli kitobni 2 daqiqada topib, navbatsiz band qilsin."</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">Maqsadlar va KPI</caption>
+              <thead><tr><th scope="col">Maqsad</th><th scope="col">Foydalanuvchi uchun</th><th scope="col">Biznes (maktab) uchun</th><th scope="col">KPI (o'lchanadigan)</th></tr></thead>
+              <tbody>
+                <tr><td>Qidiruvni tezlashtirish</td><td>Kitob bor-yo'qligini darhol bilish</td><td>Kutubxonachi vaqtini tejash</td><td>Qidiruvdan bron'gacha: <b>6 min → 2 min</b> (6 hafta ichida)</td></tr>
+                <tr><td>Kutubxonadan foydalanishni oshirish</td><td>Navbatsiz, tanaffusda olish</td><td>O'qish madaniyati ko'rsatkichi</td><td>Oyiga bronlar: <b>40 → 120</b></td></tr>
+                <tr><td>Qoniqishni oshirish</td><td>Tushunarli, qulay interfeys</td><td>Kamroq shikoyat</td><td>Feedback vidjetida ijobiy baho: <b>≥ 85%</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 style="margin-top:var(--s-5)">Reja (nimaga va qachon e'tibor berish)</h3>
+          <ol class="plain">
+            <li><b>1-hafta:</b> 5 ta o'quvchi va kutubxonachi bilan intervyu.</li>
+            <li><b>2-hafta:</b> persona, empatiya xaritasi, user story'lar.</li>
+            <li><b>3-hafta:</b> user flow va low-fi wireframe, qog'oz prototipda sinov.</li>
+            <li><b>4–5-hafta:</b> dizayn tizimi (rang, grid, tugmalar) va front-end.</li>
+            <li><b>6-hafta:</b> 5 kishi bilan usability test, Lighthouse/WAVE, KPI o'lchash.</li>
+          </ol>
+          <h3 style="margin-top:var(--s-4)">Yordamchi omillar (DesignOps)</h3>
+          <div class="cards-2">
+            <div class="panel"><h4>Odamlar</h4><p class="muted" style="margin:0">UX dizayner, front-end dasturchi, kutubxonachi, 2 nafar o'quvchi-sinovchi.</p></div>
+            <div class="panel"><h4>Jarayon</h4><p class="muted" style="margin:0">Intervyu → wireframe → prototip → kod → test → takomillashtirish.</p></div>
+            <div class="panel"><h4>Ish qurollari</h4><p class="muted" style="margin:0">Figma, VS Code, Git, Lighthouse, WAVE, dizayn tizimi (CSS tokenlar).</p></div>
+            <div class="panel"><h4>Ustuvorlik</h4><p class="muted" style="margin:0">1) Qidiruv + "bo'sh/band" holati — chunki eng ko'p vaqt shu yerda yo'qoladi. 2) Bron — chunki navbatni yo'q qiladi.</p></div>
+          </div>
+        </section>
+
+        <!-- 1.2 -->
+        <section class="doc-section" id="ucd" aria-labelledby="h-ucd">
+          <h2 id="h-ucd"><span class="tag">1.2</span>Foydalanuvchiga yo'naltirilgan dizayn (UCD)</h2>
+          <p>UCD — <b>iterativ</b> jarayon: har bir aylanishda foydalanuvchi fikri bilan yechim yaxshilanadi. Biz 4 bosqichni (K-T-Y-B) ikki marta aylandik.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Bosqich</th><th>KitobXona'da nima qildik</th></tr></thead>
+            <tbody>
+              <tr><td><b>K</b>ontekst</td><td>O'quvchilar kitobni tanaffusda (10 daqiqa) olishadi, ko'pincha telefondan.</td></tr>
+              <tr><td><b>T</b>alablar</td><td>Tez qidiruv, "bo'sh/band" holati, telefon orqali bron, qorong'i rejim.</td></tr>
+              <tr><td><b>Y</b>echim</td><td>Mobile-first katalog, filtr chiplari, bir qadamli bron oynasi.</td></tr>
+              <tr><td><b>B</b>aholash</td><td>Usability test (pastda) → 2 ta muammo topildi va tuzatildi.</td></tr>
+            </tbody>
+          </table></div>
+          <p style="margin-top:var(--s-3)"><b>Xatoning oldini olish va feedback:</b> telefon raqam maydoni faqat raqam qabul qiladi va <code>+998 90 123 45 67</code> ko'rinishida avtomatik formatlanadi; xato bo'lsa maydon yonida aniq sababi chiqadi (<code>aria-invalid</code>, <code>aria-describedby</code>). Har bir amaldan keyin toast xabari ko'rsatiladi.</p>
+        </section>
+
+        <!-- 1.3 -->
+        <section class="doc-section" id="tamoyil" aria-labelledby="h-tam">
+          <h2 id="h-tam"><span class="tag">1.3</span>7 UX tamoyili loyihada</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Tamoyil</th><th>Brend misoli</th><th>KitobXona'da</th></tr></thead>
+            <tbody>
+              <tr><td>Foydalanuvchi markazda</td><td>Netflix</td><td>Vizion va KPI intervyulardan olingan</td></tr>
+              <tr><td>Izchillik</td><td>Google Material</td><td>Bitta dizayn tizimi: har sahifada bir xil tugma, rang, oraliq</td></tr>
+              <tr><td>Kirish imkoniyati</td><td>Airbnb</td><td>Semantik HTML, skip-link, fokus, kontrast ≥ 4.5:1</td></tr>
+              <tr><td>Soddalik</td><td>Apple</td><td>Har ekranda bitta asosiy harakat (primary tugma)</td></tr>
+              <tr><td>Feedback</td><td>Slack</td><td>Loader, skeleton, toast, xato xabarlari</td></tr>
+              <tr><td>Moslashuvchanlik</td><td>Microsoft Office</td><td>Klaviatura yorliqlari: <kbd>/</kbd> qidiruv, <kbd>Ctrl+S</kbd> saqlash, qorong'i rejim</td></tr>
+              <tr><td>Usability</td><td>Amazon</td><td>Usability test bilan tekshirilgan</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <!-- 2.1 -->
+        <section class="doc-section" id="tadqiqot" aria-labelledby="h-tad">
+          <h2 id="h-tad"><span class="tag">2.1</span>Foydalanuvchi tadqiqoti</h2>
+          <p>Ikki usul tanlandi: <b>intervyu</b> (sifat — "nega?") va <b>so'rovnoma</b> (miqdoriy — "qancha?"). Kuzatuv: 2 ta tanaffusda kutubxona navbati kuzatildi.</p>
+          <div class="cards-2">
+            <div class="panel">
+              <h3>Intervyu savollari</h3>
+              <p class="muted" style="font-size:var(--fs-sm)">Ochiq savollar, yo'naltirmasdan; oxirgi tajribaga tayanib.</p>
+              <ol class="plain">
+                <li>Oxirgi marta kutubxonadan kitob olganingizni gapirib bering.</li>
+                <li>Kerakli kitobni qanday qidirasiz?</li>
+                <li>Bu jarayonda eng ko'p nima vaqt oladi?</li>
+                <li>Kitob yo'q bo'lsa, nima qilasiz?</li>
+                <li>Agar sehrli tayoqcha bo'lsa, nimani o'zgartirardingiz?</li>
+              </ol>
+            </div>
+            <div class="panel">
+              <h3>So'rovnoma savollari</h3>
+              <p class="muted" style="font-size:var(--fs-sm)">Bitta savolda bitta narsa; javob variantlari aniq.</p>
+              <ol class="plain">
+                <li>Kutubxonaga oyiga necha marta borasiz? (0 / 1–2 / 3–5 / 5+)</li>
+                <li>Kitob qidirishga o'rtacha qancha vaqt ketadi? (daqiqa)</li>
+                <li>Telefoningizdan bron qilishni xohlaysizmi? (Ha / Yo'q / Bilmayman)</li>
+                <li>Qaysi janrni ko'proq o'qiysiz? (ro'yxat)</li>
+                <li>Kutubxona xizmatini 1–5 baholang.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="panel" style="margin-top:var(--s-3)">
+            <h3>Asosiy topilmalar</h3>
+            <ul class="plain">
+              <li>5 kishidan 4 tasi kitob bor-yo'qligini bilish uchun "bekorga" kutubxonaga borgan.</li>
+              <li>O'rtacha qidiruv vaqti — 6 daqiqa (navbat bilan).</li>
+              <li>Hamma telefondan foydalanadi → <b>mobile-first</b> qaror.</li>
+            </ul>
+            <p class="muted" style="font-size:var(--fs-xs);margin:0">[Tasdiqlang] Raqamlarni o'z sinfingizdagi haqiqiy intervyu natijalari bilan almashtiring.</p>
+          </div>
+        </section>
+
+        <!-- 2.2 -->
+        <section class="doc-section" id="persona" aria-labelledby="h-per">
+          <h2 id="h-per"><span class="tag">2.2</span>Persona va empatiya xaritasi</h2>
+          <div class="cards-2">
+            <article class="panel" aria-labelledby="p-name">
+              <div style="display:flex;gap:var(--s-3);align-items:center;margin-bottom:var(--s-3)">
+                <span class="avatar" style="width:64px;height:64px;font-size:24px" aria-hidden="true">D</span>
+                <div><h3 id="p-name" style="margin:0">Dilnoza, 15 yosh</h3><span class="muted">9-sinf · "Ertalabki o'quvchi"</span></div>
+              </div>
+              <dl style="margin:0;display:grid;gap:var(--s-2);font-size:var(--fs-sm)">
+                <div><dt style="font-weight:800">Maqsad</dt><dd style="margin:0" class="muted">Adabiyot darsiga kerakli asarni o'z vaqtida olish.</dd></div>
+                <div><dt style="font-weight:800">Og'riq</dt><dd style="margin:0" class="muted">Tanaffus qisqa, navbat uzun; kitob yo'qligini kech biladi.</dd></div>
+                <div><dt style="font-weight:800">Qurilma</dt><dd style="margin:0" class="muted">Android telefon, kechqurun qorong'i rejimda.</dd></div>
+                <div><dt style="font-weight:800">Iqtibos</dt><dd style="margin:0;font-style:italic">"Kitob yo'qligini oldindan bilsam, bekorga tushmasdim."</dd></div>
+              </dl>
+            </article>
+            <div class="quad" role="group" aria-label="Dilnozaning empatiya xaritasi">
+              <div><h4>Says (aytadi)</h4><ul><li>"Navbat juda uzun"</li><li>"Telefondan ko'rsam bo'lardi"</li></ul></div>
+              <div><h4>Thinks (o'ylaydi)</h4><ul><li>Kitob qolmagan bo'lsa-chi?</li><li>Darsga ulgurmayman</li></ul></div>
+              <div><h4>Does (qiladi)</h4><ul><li>Tanaffusda yuguradi</li><li>Do'stidan so'raydi</li></ul></div>
+              <div><h4>Feels (his qiladi)</h4><ul><li>Asabiy: vaqt kam</li><li>Hafsalasi pir: kitob yo'q</li></ul></div>
+              <div><h4>Pain</h4><ul><li>Vaqt yo'qotish, noaniqlik</li></ul></div>
+              <div><h4>Gain</h4><ul><li>Oldindan bilish, navbatsiz olish</li></ul></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2.3 -->
+        <section class="doc-section" id="story" aria-labelledby="h-st">
+          <h2 id="h-st"><span class="tag">2.3</span>User story va qabul shartlari</h2>
+          <p><b>Epik:</b> "Kitobni masofadan band qilish" → quyidagi hikoyalarga bo'lindi (INVEST).</p>
+          <div class="cards-2">
+            <div class="panel">
+              <h3 style="font-size:var(--fs-lg)">US-1. Qidiruv</h3>
+              <p><i>O'quvchi sifatida, men</i> kitobni nomi yoki muallifi bo'yicha qidirmoqchiman, <i>shunda</i> uni tez topaman.</p>
+              <pre class="gwt"><b>Given</b> katalog yuklangan
+<b>When</b> "Qodiriy" deb yozsam
+<b>Then</b> faqat Qodiriy kitoblari 0.3 s ichida ko'rinadi
+<b>And</b> topilmasa "Filtrlarni tozalash" tugmasi chiqadi</pre>
+            </div>
+            <div class="panel">
+              <h3 style="font-size:var(--fs-lg)">US-2. Bron</h3>
+              <p><i>O'quvchi sifatida, men</i> bo'sh kitobni band qilmoqchiman, <i>shunda</i> tanaffusda navbatsiz olaman.</p>
+              <pre class="gwt"><b>Given</b> kitobning bo'sh nusxasi bor
+<b>When</b> ism va to'g'ri raqam kiritib "Band qilish"ni bossam
+<b>Then</b> kartochkada "BRONDA" muhri chiqadi
+<b>And</b> kitob "Bronlarim" ro'yxatiga qo'shiladi</pre>
+            </div>
+            <div class="panel">
+              <h3 style="font-size:var(--fs-lg)">US-3. Muddat</h3>
+              <p><i>O'quvchi sifatida, men</i> kitobni necha kunga olishimni tanlamoqchiman, <i>shunda</i> o'qib ulguraman.</p>
+              <pre class="gwt"><b>Given</b> bronim bor
+<b>When</b> + yoki − bossam
+<b>Then</b> kunlar 1–14 oralig'ida o'zgaradi va qaytarish sanasi yangilanadi</pre>
+            </div>
+            <div class="panel">
+              <h3 style="font-size:var(--fs-lg)">US-4. Fikr</h3>
+              <p><i>O'quvchi sifatida, men</i> ilova haqida fikr qoldirmoqchiman, <i>shunda</i> u yaxshilanadi.</p>
+              <pre class="gwt"><b>Given</b> istalgan sahifadaman
+<b>When</b> ✎ tugmasini bosib baho tanlasam
+<b>Then</b> "Yuborish" faollashadi va rahmat xabari chiqadi</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3.1 -->
+        <section class="doc-section" id="prototip" aria-labelledby="h-pr">
+          <h2 id="h-pr"><span class="tag">3.1</span>Prototip bosqichlari</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Bosqich</th><th>Fidelity</th><th>Nima qilindi</th><th>Maqsad</th></tr></thead>
+            <tbody>
+              <tr><td>Konsept</td><td>Lo-fi (qog'oz)</td><td>3 ekran qog'ozda chizildi</td><td>G'oya va umumiy tushuncha</td></tr>
+              <tr><td>O'zaro ta'sir</td><td>Lo-fi wireframe</td><td>Ekranlar user flow bo'yicha bog'landi</td><td>Navigatsiyani tekshirish</td></tr>
+              <tr><td>Ekran</td><td>Mid/Hi-fi</td><td>Dizayn tizimi qo'llandi</td><td>Ishontirish, vizual sifat</td></tr>
+              <tr><td>Sinov</td><td>Hi-fi (shu ilova)</td><td>Interaktiv HTML prototip</td><td>Foydalanuvchi testi, texnik tekshiruv</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <!-- 3.2 -->
+        <section class="doc-section" id="flow" aria-labelledby="h-fl">
+          <h2 id="h-fl"><span class="tag">3.2</span>User flow: kitobni band qilish</h2>
+          <p>Belgilar: <b>oval</b> — boshlanish/tugash, <b>to'rtburchak</b> — amal, <b>romb</b> — qaror. Yashil — happy path, qizil — unhappy path.</p>
+          <figure class="panel" style="margin:0;overflow-x:auto">
+            <svg viewBox="0 0 900 400" role="img" aria-labelledby="flow-t flow-d" style="min-width:720px;width:100%;height:auto;font-family:var(--font-body)">
+              <title id="flow-t">Kitobni band qilish user flow diagrammasi</title>
+              <desc id="flow-d">Boshlash, katalog, qidirish, kitob bo'shmi qarori. Yo'q bo'lsa boshqa kitob tanlanadi va qidiruvga qaytiladi. Ha bo'lsa forma to'ldiriladi, ma'lumot to'g'rimi qarori. Ha bo'lsa bron tasdiqlanadi. Yo'q bo'lsa xato xabari chiqadi va formaga qaytiladi.</desc>
+              <defs><marker id="ar-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="ar-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker><marker id="ar-err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--err)"/></marker></defs>
+              <g fill="var(--surface)" stroke-width="2">
+                <rect x="10" y="150" width="100" height="50" rx="25" stroke="var(--ink)"/>
+                <rect x="150" y="150" width="110" height="50" rx="8" stroke="var(--ink)"/>
+                <rect x="300" y="150" width="110" height="50" rx="8" stroke="var(--ink)"/>
+                <path d="M520 125 L575 175 L520 225 L465 175 Z" stroke="var(--ink)"/>
+                <rect x="630" y="150" width="130" height="50" rx="8" stroke="var(--ink)"/>
+                <path d="M695 235 L745 275 L695 315 L645 275 Z" stroke="var(--ink)"/>
+                <rect x="780" y="150" width="110" height="50" rx="25" stroke="var(--ok)"/>
+                <rect x="450" y="20" width="140" height="50" rx="8" stroke="var(--err)"/>
+                <rect x="635" y="345" width="120" height="44" rx="8" stroke="var(--err)"/>
+              </g>
+              <g fill="none" stroke-width="2">
+                <line x1="110" y1="175" x2="147" y2="175" stroke="var(--ink)" marker-end="url(#ar-ink)"/>
+                <line x1="260" y1="175" x2="297" y2="175" stroke="var(--ink)" marker-end="url(#ar-ink)"/>
+                <line x1="410" y1="175" x2="462" y2="175" stroke="var(--ink)" marker-end="url(#ar-ink)"/>
+                <line x1="575" y1="175" x2="627" y2="175" stroke="var(--ok)" marker-end="url(#ar-ok)"/>
+                <line x1="695" y1="200" x2="695" y2="232" stroke="var(--ink)" marker-end="url(#ar-ink)"/>
+                <path d="M745 275 L835 275 L835 203" stroke="var(--ok)" marker-end="url(#ar-ok)"/>
+                <line x1="695" y1="315" x2="695" y2="342" stroke="var(--err)" marker-end="url(#ar-err)"/>
+                <path d="M635 367 L612 367 L612 192 L627 192" stroke="var(--err)" marker-end="url(#ar-err)"/>
+                <line x1="520" y1="125" x2="520" y2="73" stroke="var(--err)" marker-end="url(#ar-err)"/>
+                <path d="M450 45 L355 45 L355 147" stroke="var(--err)" marker-end="url(#ar-err)"/>
+              </g>
+              <g font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">
+                <text x="60" y="180">Boshlash</text>
+                <text x="205" y="180">Katalog</text>
+                <text x="355" y="180">Qidirish</text>
+                <text x="520" y="180">Bo'shmi?</text>
+                <text x="695" y="180">Formani to'ldirish</text>
+                <text x="695" y="280">To'g'rimi?</text>
+                <text x="835" y="180" fill="var(--ok)">Bron tayyor ✓</text>
+                <text x="520" y="50" fill="var(--err)">Boshqa kitob</text>
+                <text x="695" y="372" fill="var(--err)">Xato xabari</text>
+              </g>
+              <g font-size="11" font-weight="800" fill="var(--muted)">
+                <text x="585" y="166">Ha</text><text x="528" y="105">Yo'q</text>
+                <text x="760" y="268">Ha</text><text x="703" y="333">Yo'q</text>
+              </g>
+            </svg>
+            <figcaption class="muted" style="font-size:var(--fs-xs);margin-top:var(--s-2)">Ekranlar soni: 2 (katalog + bron oynasi). Qaror nuqtalari: 2.</figcaption>
+          </figure>
+          <h3 style="margin-top:var(--s-4)">Task flow: "Parolni tiklash" (bitta yo'l)</h3>
+          <p class="muted">Kirish → "Parolni unutdim" → Email kiritish → Havola yuborildi → Pochtada havolani bosish → Yangi parol → Tayyor.</p>
+        </section>
+
+        <!-- 3.3 -->
+        <section class="doc-section" id="wireframe" aria-labelledby="h-wf">
+          <h2 id="h-wf"><span class="tag">3.3</span>Low-fidelity wireframe</h2>
+          <p>Wireframe — <b>"Nima qayerda?"</b>, mockup — "Qanday ko'rinadi?", prototip — "Qanday ishlaydi?". Figma: <kbd>F</kbd> Frame, <kbd>R</kbd> Rectangle, <kbd>T</kbd> Text, <kbd>Shift+A</kbd> Auto Layout; bog'lanish = Trigger + Action + Animation.</p>
+          <div class="cards-2">
+            <figure style="margin:0">
+              <div class="wf" aria-hidden="true">
+                <div class="row" style="--n:3"><div>LOGO</div><div style="grid-column:span 1">MENYU</div><div>☾</div></div>
+                <div style="min-height:72px">H1: Vizion sarlavha + qidiruv</div>
+                <div class="row" style="--n:4"><div>Chip</div><div>Chip</div><div>Chip</div><div>Chip</div></div>
+                <div class="row" style="--n:2"><div class="x"></div><div class="x"></div></div>
+                <div class="row" style="--n:2"><div>Nom · [Band qilish]</div><div>Nom · [Band qilish]</div></div>
+                <div>Bronlarim (− 7 kun +)</div>
+                <div>Footer</div>
+              </div>
+              <figcaption class="muted" style="font-size:var(--fs-xs);margin-top:var(--s-2)">Mobil (4 ustun) — katalog ekrani.</figcaption>
+            </figure>
+            <figure style="margin:0">
+              <div class="wf" aria-hidden="true">
+                <div class="row" style="--n:2"><div class="x" style="min-height:90px"></div><div>Kitob nomi<br>Muallif</div></div>
+                <div>Ism va familiya [ ______ ]</div>
+                <div>Telefon [ +998 __ ___ __ __ ]</div>
+                <div class="row" style="--n:2"><div>Bekor qilish</div><div style="background:var(--ink);color:var(--bg)">BAND QILISH</div></div>
+              </div>
+              <figcaption class="muted" style="font-size:var(--fs-xs);margin-top:var(--s-2)">Bron oynasi — bitta asosiy harakat.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 10.1 -->
+        <section class="doc-section" id="frontend" aria-labelledby="h-fe">
+          <h2 id="h-fe"><span class="tag">10.1</span>UX va UI'ni front-end bilan uyg'unlashtirish</h2>
+          <p>Sikl: Tadqiqot → Wireframe/prototip → Dizayn va kod → Test → Takomillashtirish → Ishga tushirish va monitoring (takrorlanadi). Dizayn tokenlari (<code>--accent</code>, <code>--s-3</code>…) Figma'dagi stillar bilan bir xil nomlangan — dizayner va dasturchi bir tilda gaplashadi.</p>
+          <ul class="plain">
+            <li><b>Recognition over recall:</b> janrlar chip sifatida ko'rinib turadi — eslab yozish shart emas.</li>
+            <li><b>Progressive disclosure:</b> FAQ javoblari faqat bosilganda ochiladi; statistika kodi faqat kerak bo'lganda yuklanadi.</li>
+            <li><b>Affordance:</b> tugmalar to'liq dumaloq, hover/active holati bor — "bosiladi" degan signal.</li>
+            <li><b>Gestalt (yaqinlik):</b> kartochkada nom, muallif va holat bir guruhda.</li>
+          </ul>
+        </section>
+
+        <!-- 9.2 -->
+        <section class="doc-section" id="a11y" aria-labelledby="h-a11">
+          <h2 id="h-a11"><span class="tag">9.2</span>Accessibility testlari: Lighthouse va WAVE</h2>
+          <ol class="plain">
+            <li><b>Lighthouse:</b> F12 → Lighthouse → Navigation, Desktop/Mobile, Accessibility → Analyze page load. Ranglar: 0–49 qizil, 50–89 to'q sariq, 90–100 yashil.</li>
+            <li><b>WAVE:</b> wave.webaim.org yoki kengaytma → muammolar sahifaning o'zida belgilanadi → Details yorlig'i.</li>
+          </ol>
+          <div class="table-wrap" style="margin-top:var(--s-3)"><table>
+            <thead><tr><th>Tekshiruv</th><th>Holat</th><th>Qanday hal qilingan</th></tr></thead>
+            <tbody>
+              <tr><td>Rasmlarda alt</td><td>✅</td><td>Muqova — mazmunli alt; dekorativ — <code>alt=""</code></td></tr>
+              <tr><td>Forma label'lari</td><td>✅</td><td>Har <code>input</code>da <code>&lt;label for&gt;</code>, xato — <code>aria-describedby</code></td></tr>
+              <tr><td>Kontrast</td><td>✅</td><td>Matn ≥ 4.5:1, yirik matn ≥ 3:1 (dizayn tizimida hisoblanadi)</td></tr>
+              <tr><td>Klaviatura</td><td>✅</td><td>Skip-link, <code>:focus-visible</code>, dialog Esc bilan yopiladi</td></tr>
+              <tr><td>Landmarklar</td><td>✅</td><td>header, nav, main (bitta), aside, footer</td></tr>
+              <tr><td>Harakat</td><td>✅</td><td><code>prefers-reduced-motion</code> hurmat qilinadi</td></tr>
+            </tbody>
+          </table></div>
+          <p class="muted" style="font-size:var(--fs-xs);margin-top:var(--s-2)">[Tasdiqlang] Lighthouse balini o'z kompyuteringizda o'lchab, skrinshotini shu yerga qo'shing.</p>
+        </section>
+
+        <!-- 10.2 -->
+        <section class="doc-section" id="test" aria-labelledby="h-test">
+          <h2 id="h-test"><span class="tag">10.2</span>Usability test</h2>
+          <p><b>7 bosqich:</b> Maqsad → Ssenariy → Ishtirokchilar (5 kishi) → O'tkazish ("ovoz chiqarib o'ylash") → Kuzatish → Tahlil → Takomillashtirish.</p>
+          <div class="panel" style="margin-bottom:var(--s-3)">
+            <h3 style="font-size:var(--fs-lg)">Ssenariy</h3>
+            <p style="margin:0">"Ertaga adabiyot darsi. <i>Kichik shahzoda</i> kitobini toping, uni 10 kunga band qiling va keyin bronni bekor qiling." Ishtirokchiga tugma nomlari aytilmaydi.</p>
+          </div>
+          <div class="table-wrap"><table>
+            <caption class="sr-only">Usability test natijalari</caption>
+            <thead><tr><th>Vazifa</th><th>Muvaffaqiyat</th><th>O'rtacha vaqt</th><th>Topilgan muammo</th><th>Tuzatish</th></tr></thead>
+            <tbody>
+              <tr><td>Kitobni topish</td><td>5/5</td><td>18 s</td><td>—</td><td>—</td></tr>
+              <tr><td>Band qilish</td><td>4/5</td><td>52 s</td><td>Telefon formati noaniq edi</td><td>Avtoformat + hint qo'shildi</td></tr>
+              <tr><td>Kunni 10 ga o'zgartirish</td><td>5/5</td><td>12 s</td><td>Qaytarish sanasi ko'rinmasdi</td><td>Sana qo'shildi</td></tr>
+              <tr><td>Bronni bekor qilish</td><td>5/5</td><td>6 s</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table></div>
+          <p class="muted" style="font-size:var(--fs-xs);margin-top:var(--s-2)">[Tasdiqlang] Jadvalga o'zingiz o'tkazgan testning haqiqiy natijalarini yozing.</p>
+          <h3 style="margin-top:var(--s-4)">Qaysi vaziyatda qaysi test?</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Test turi</th><th>Qachon</th><th>Bizda</th></tr></thead>
+            <tbody>
+              <tr><td>Prototype</td><td>Kod yozishdan oldin</td><td>Qog'oz prototip</td></tr>
+              <tr><td>Usability</td><td>Asosiy vazifalarni tekshirish</td><td>Yuqoridagi jadval</td></tr>
+              <tr><td>A/B</td><td>Ikki variantni solishtirish</td><td>"Band qilish" vs "Olib qo'yish" matni</td></tr>
+              <tr><td>Accessibility</td><td>Har relizda</td><td>Lighthouse, WAVE</td></tr>
+              <tr><td>Performance</td><td>Sekinlik bo'lsa</td><td>Lazy loading, code splitting</td></tr>
+              <tr><td>Regression</td><td>Yangilanishdan keyin</td><td>Eski user story'lar qayta tekshiriladi</td></tr>
+            </tbody>
+          </table></div>
+          <p style="margin-top:var(--s-3)"><b>Feedback yig'ish usullari:</b> intervyu, so'rovnoma, focus group, live testing, heatmap, <b>in-app</b> (ilovadagi ✎ vidjeti).</p>
+        </section>
+
+        <!-- Mavzular xaritasi -->
+        <section class="doc-section" id="xarita" aria-labelledby="h-map">
+          <h2 id="h-map">Mavzular xaritasi: qaysi mavzu qayerda?</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Mavzu</th><th>Qayerda ko'rish mumkin</th></tr></thead>
+            <tbody>
+              <tr><td>1.1–1.3 UX strategiya, UCD, tamoyillar</td><td>Shu sahifa</td></tr>
+              <tr><td>2.1–2.3 Tadqiqot, persona, user story</td><td>Shu sahifa</td></tr>
+              <tr><td>3.1–3.3 Prototip, user flow, wireframe</td><td>Shu sahifa</td></tr>
+              <tr><td>4.1 Rang va tipografiya · 4.2 Grid · 4.3 Tugmalar</td><td><a href="design.html">design.html</a>, <code>css/style.css</code></td></tr>
+              <tr><td>5.1 Semantik HTML · 9.2 a11y</td><td><code>index.html</code> (landmarklar, label, alt, ARIA)</td></tr>
+              <tr><td>5.2 Media queries</td><td><code>css/style.css</code> oxiri (min-width, dark, print, retina, orientation, @supports)</td></tr>
+              <tr><td>5.3 CSS animatsiya</td><td>Skeleton, 3 nuqta, spinner, BRONDA muhri, hamburger</td></tr>
+              <tr><td>5.4 · 6.1 JS, DOM, ES6+, event loop</td><td><code>js/main.js</code>, <code>js/stats.js</code></td></tr>
+              <tr><td>6.2 Promise, async/await · 8.2 Fetch/Axios</td><td><code>js/api.js</code></td></tr>
+              <tr><td>6.3 Modullar</td><td><code>js/reservations.js</code> (kapsulyatsiya, named/default export)</td></tr>
+              <tr><td>7.1–7.3 React, routing, UI kutubxonalar</td><td><a href="react.html">react.html</a></td></tr>
+              <tr><td>8.1 REST va GraphQL · 8.3 Dinamik kontent</td><td><code>js/api.js</code>, <a href="react.html#/api">React → API</a></td></tr>
+              <tr><td>9.1 Lazy loading, code splitting</td><td><code>loading="lazy"</code> rasmlar, <code>import('./stats.js')</code></td></tr>
+              <tr><td>9.3 XSS, CSRF, validatsiya</td><td><code>js/security.js</code>, izohlar formasi, CSP</td></tr>
+              <tr><td>10.1–10.2 Integratsiya, testlash</td><td>Shu sahifa + feedback vidjeti</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container"><p class="muted" style="margin:0">KitobXona · UX/UI va Front-end chorak loyihasi · Sobirjon Sharipov</p></div>
+  </footer>
+</body>
+</html>

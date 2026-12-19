@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dizayn tizimi — KitobXona</title>
+  <meta name="description" content="KitobXona dizayn tizimi: ranglar (60-30-10), kontrast, tipografiya, 12 ustunli grid, 8pt oraliqlar, tugma holatlari, ikonkalar va animatsiyalar.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5/index.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/docs.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Asosiy kontentga o'tish</a>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M9 7h6"/></svg></span><span>Kitob<b>Xona</b></span></a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menyuni ochish/yopish">
+      <label for="nav-toggle" class="hamburger" aria-hidden="true"><span></span></label>
+      <nav class="main-nav" aria-label="Asosiy menyu">
+        <ul>
+          <li><a href="index.html">Ilova</a></li>
+          <li><a href="ux.html">UX hujjatlar</a></li>
+          <li><a href="design.html" aria-current="page">Dizayn tizimi</a></li>
+          <li><a href="react.html">React versiya</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Siz shu yerdasiz">
+      <ol><li><a href="index.html">Bosh sahifa</a></li><li><a href="ux.html">Hujjatlar</a></li><li><span aria-current="page">Dizayn tizimi</span></li></ol>
+    </nav>
+    <div class="doc-layout">
+      <aside class="toc" aria-label="Mundarija">
+        <ol>
+          <li><a href="#rang">4.1 Ranglar</a></li>
+          <li><a href="#shrift">4.1 Tipografiya</a></li>
+          <li><a href="#grid">4.2 Grid va 8pt</a></li>
+          <li><a href="#tugma">4.3 Tugmalar</a></li>
+          <li><a href="#ikonka">4.3 Ikonka va navigatsiya</a></li>
+          <li><a href="#animatsiya">5.3 Animatsiyalar</a></li>
+        </ol>
+      </aside>
+      <main id="main">
+        <header>
+          <p class="eyebrow">Dizayn tizimi v1.0</p>
+          <h1>Qog'oz, siyoh va muhr</h1>
+          <p class="lead">Kutubxona katalog kartochkalaridan ilhomlangan uslub: iliq qog'oz fon, ishonch beruvchi siyoh ko'k va harakatga chaqiruvchi muhr rangi. Barcha qiymatlar <code>css/style.css</code> dagi CSS o'zgaruvchilarida.</p>
+        </header>
+
+        <section class="doc-section" id="rang" aria-labelledby="h-rang">
+          <h2 id="h-rang"><span class="tag">4.1</span>Ranglar: 60-30-10</h2>
+          <p>Ko'k — <b>ishonch</b> (banklar ham shuni tanlaydi), to'q sariq-qizil — <b>harakat va shoshilinchlik</b>, shuning uchun u faqat asosiy tugmalarda. Garmoniya — <b>komplementar</b> (ko'k ↔ to'q sariq, rang g'ildiragida qarama-qarshi).</p>
+          <div style="display:flex;height:56px;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);margin-bottom:var(--s-4)" role="img" aria-label="Ranglar nisbati: 60% fon, 30% asosiy, 10% aksent">
+            <div style="flex:60;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:13px">60% fon</div>
+            <div style="flex:30;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:13px">30% siyoh</div>
+            <div style="flex:10;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:13px">10%</div>
+          </div>
+          <div class="grid" id="swatches" style="--cols:2"></div>
+          <p class="muted" style="font-size:var(--fs-xs);margin-top:var(--s-3)">Kontrast WCAG formulasi bo'yicha JavaScript'da hisoblanadi: oddiy matn uchun ≥ 4.5:1, yirik matn va ikonkalar uchun ≥ 3:1. Rang ko'rligi uchun holatlar faqat rang bilan emas, matn bilan ham ko'rsatiladi ("3 ta bo'sh" / "Band").</p>
+        </section>
+
+        <section class="doc-section" id="shrift" aria-labelledby="h-shrift">
+          <h2 id="h-shrift"><span class="tag">4.1</span>Tipografiya</h2>
+          <p>Sarlavhalar — <b>Fraunces</b> (serif, kitobiy kayfiyat), matn — <b>Manrope</b> (sans-serif, ekranda o'qishga qulay). Shkala nisbati 1.25, asosiy matn 16px, qator balandligi 1.6, qator uzunligi ≤ 68 belgi.</p>
+          <div class="panel" style="display:grid;gap:var(--s-3)">
+            <div><span class="tag">H1 · clamp 35–61px</span><p style="font:650 var(--fs-3xl)/1.1 var(--font-display);margin:4px 0 0">O'tkan kunlar</p></div>
+            <div><span class="tag">H2 · 31px</span><p style="font:650 var(--fs-2xl)/1.15 var(--font-display);margin:4px 0 0">Barcha kitoblar</p></div>
+            <div><span class="tag">H3 · 25px</span><p style="font:650 var(--fs-xl)/1.2 var(--font-display);margin:4px 0 0">Mening bronlarim</p></div>
+            <div><span class="tag">Body · 16px / 1.6</span><p style="margin:4px 0 0">Oʻzbek harflari toʻgʻri koʻrinadi: oʻ, gʻ, sh, ch. Matn chap tomonga tekislangan, chunki ko'z har qatorning boshini bir joyda topadi.</p></div>
+            <div><span class="tag">Caption · 13px</span><p class="muted" style="font-size:var(--fs-xs);margin:4px 0 0">Qaytarish: 26-dekabr</p></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="grid" aria-labelledby="h-grid">
+          <h2 id="h-grid"><span class="tag">4.2</span>Grid va 8pt tizimi</h2>
+          <p><b>Column grid</b>: mobil 4, planshet 8, desktop 12 ustun. <b>Gutter</b> (ustunlar orasi) 16→24px, <b>margin</b> (chet) 16→40px. Barcha oraliqlar 8 ga karrali: 8, 16, 24, 32, 48, 64, 96.</p>
+          <div class="grid grid-demo" aria-hidden="true" id="grid-demo"></div>
+          <p class="muted" style="font-size:var(--fs-xs);margin-top:var(--s-2)">Oynani toraytirib ko'ring — ustunlar soni media query bo'yicha o'zgaradi. Hozir: <b id="cols-now">—</b> ustun.</p>
+          <h3 style="margin-top:var(--s-4)">8pt oraliqlar</h3>
+          <div style="display:flex;align-items:end;gap:var(--s-3);flex-wrap:wrap" aria-label="Oraliq shkalasi">
+            <div style="text-align:center"><div style="width:8px;height:8px;background:var(--accent);margin:auto"></div><small>8</small></div>
+            <div style="text-align:center"><div style="width:16px;height:16px;background:var(--accent);margin:auto"></div><small>16</small></div>
+            <div style="text-align:center"><div style="width:24px;height:24px;background:var(--accent);margin:auto"></div><small>24</small></div>
+            <div style="text-align:center"><div style="width:32px;height:32px;background:var(--accent);margin:auto"></div><small>32</small></div>
+            <div style="text-align:center"><div style="width:48px;height:48px;background:var(--accent);margin:auto"></div><small>48</small></div>
+            <div style="text-align:center"><div style="width:64px;height:64px;background:var(--accent);margin:auto"></div><small>64</small></div>
+          </div>
+          <h3 style="margin-top:var(--s-4)">Modul grid: maktab galereyasi</h3>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:72px;gap:var(--s-2)" aria-hidden="true">
+            <div style="grid-column:span 2;grid-row:span 2;background:var(--ink);border-radius:var(--r-sm)"></div>
+            <div style="background:var(--surface-2);border-radius:var(--r-sm)"></div>
+            <div style="background:var(--accent-soft);border-radius:var(--r-sm)"></div>
+            <div style="grid-column:span 2;background:var(--surface-2);border-radius:var(--r-sm)"></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="tugma" aria-labelledby="h-btn">
+          <h2 id="h-btn"><span class="tag">4.3</span>Tugmalar: ierarxiya va holatlar</h2>
+          <p>Ierarxiya: <b>Primary</b> (bitta ekranda bitta) → <b>Secondary</b> → <b>Tertiary/ghost</b>. Balandlik 48px (mobil ≥ 44px), label 15px, burchak to'liq dumaloq.</p>
+          <div class="panel" style="display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center;margin-bottom:var(--s-3)">
+            <button class="btn btn-primary" type="button">Band qilish</button>
+            <button class="btn btn-secondary" type="button">Bronlarim</button>
+            <button class="btn btn-ghost" type="button">Bekor qilish</button>
+            <a class="btn btn-ghost" href="ux.html" style="text-decoration:underline">Havola</a>
+            <button class="btn btn-icon" type="button" aria-label="Qidirish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+          </div>
+          <h3>5 ta holat</h3>
+          <div class="panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--s-3)">
+            <div><button class="btn btn-primary btn-block" type="button">Band qilish</button><p class="state-label">Enabled</p></div>
+            <div><button class="btn btn-primary btn-block is-hover" type="button" tabindex="-1">Band qilish</button><p class="state-label">Hover</p></div>
+            <div><button class="btn btn-primary btn-block is-focus" type="button" tabindex="-1">Band qilish</button><p class="state-label">Focus</p></div>
+            <div><button class="btn btn-primary btn-block is-active" type="button" tabindex="-1">Band qilish</button><p class="state-label">Active</p></div>
+            <div><button class="btn btn-primary btn-block" type="button" disabled>Band qilish</button><p class="state-label">Disabled</p></div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="ikonka" aria-labelledby="h-ik">
+          <h2 id="h-ik"><span class="tag">4.3</span>Ikonkalar va navigatsiya</h2>
+          <p>Ikonkalar: 24×24 setka, chiziq qalinligi 2px, dumaloq uchlar — hammasi bir oiladan. Yolg'iz ikonka tugmalarida doim <code>aria-label</code> bor.</p>
+          <div class="panel" style="display:flex;flex-wrap:wrap;gap:var(--s-4)">
+            <figure style="margin:0;text-align:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><figcaption class="state-label">Qidiruv</figcaption></figure>
+            <figure style="margin:0;text-align:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5"/></svg><figcaption class="state-label">Kitob</figcaption></figure>
+            <figure style="margin:0;text-align:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><figcaption class="state-label">Bron</figcaption></figure>
+            <figure style="margin:0;text-align:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><figcaption class="state-label">Tun</figcaption></figure>
+            <figure style="margin:0;text-align:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><figcaption class="state-label">Fikr</figcaption></figure>
+            <figure style="margin:0;text-align:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><figcaption class="state-label">Menyu</figcaption></figure>
+          </div>
+          <p style="margin-top:var(--s-3)">Navigatsiya: desktopda gorizontal menyu (faol sahifa — pastki chiziq), mobilda faqat CSS bilan ishlaydigan hamburger; ichki sahifalarda <b>breadcrumbs</b>; ilovada suzuvchi FAB (feedback).</p>
+        </section>
+
+        <section class="doc-section" id="animatsiya" aria-labelledby="h-anim">
+          <h2 id="h-anim"><span class="tag">5.3</span>Animatsiyalar</h2>
+          <p>Animatsiya uchun 3 narsa: <b>element + animation xossasi + @keyframes</b>. Spinner — <code>linear</code>, paydo bo'lish — <code>ease-out</code>. <code>prefers-reduced-motion</code> yoqilgan bo'lsa, harakat o'chadi.</p>
+          <div class="grid" style="--cols:2">
+            <div class="panel" style="text-align:center"><span class="dots" style="color:var(--accent)" aria-hidden="true"><i></i><i></i><i></i></span><p class="state-label">3 nuqta · infinite</p></div>
+            <div class="panel" style="display:grid;place-items:center"><span class="spinner" style="color:var(--ink)" aria-hidden="true"></span><p class="state-label">Spinner · linear</p></div>
+            <div class="panel"><div class="sk" style="height:14px"></div><div class="sk" style="height:14px;width:60%;margin-top:8px"></div><p class="state-label">Skeleton · shimmer</p></div>
+            <div class="panel" style="position:relative;min-height:96px;overflow:hidden"><span class="stamp" id="stamp-demo" style="position:absolute;top:24px;left:50%;margin-left:-44px;transform:rotate(8deg);border:2.5px solid var(--accent);color:var(--accent);font:800 12px/1 var(--font-body);letter-spacing:.18em;padding:6px 10px;border-radius:6px;animation:stamp .45s var(--ease-out) both">BRONDA</span><button class="btn btn-sm btn-ghost" id="replay" type="button" style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%)">↻ Qayta</button></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <footer class="site-footer"><div class="container"><p class="muted" style="margin:0">KitobXona dizayn tizimi · Sobirjon Sharipov</p></div></footer>
+</body>
+</html>

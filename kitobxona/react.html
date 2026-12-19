@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>React versiya — KitobXona</title>
+  <meta name="description" content="KitobXona'ning React versiyasi: komponentlar, props, state, react-router-dom, Shadcn uslubidagi Button va Tailwind uslubidagi utility klasslar.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5/index.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* 7.3 Tailwind g'oyasi: kichik, bitta vazifali utility klasslar.
+       Haqiqiy loyihada: npm i -D tailwindcss → className="flex gap-2 p-4 rounded-xl" */
+    .flex{display:flex}.grid-ui{display:grid}.items-center{align-items:center}.justify-between{justify-content:space-between}
+    .gap-2{gap:8px}.gap-3{gap:12px}.gap-4{gap:16px}.p-4{padding:16px}.p-6{padding:24px}.mt-2{margin-top:8px}.mt-4{margin-top:16px}.mt-6{margin-top:24px}
+    .rounded-xl{border-radius:16px}.border{border:1px solid var(--line)}.bg-surface{background:var(--surface)}.shadow{box-shadow:var(--shadow-1)}
+    .text-sm{font-size:.875rem}.text-xs{font-size:.75rem}.font-bold{font-weight:700}.text-muted{color:var(--muted)}.wrap{flex-wrap:wrap}
+    .cols-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+    .navlink{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.9rem;color:var(--ink-2)}
+    .navlink:hover{background:var(--surface-2)}
+    .navlink.active{background:var(--ink);color:var(--bg)}
+    pre.code{background:#0F172A;color:#E2E8F0;padding:16px;border-radius:12px;overflow:auto;font-size:13px;line-height:1.5;margin:0}
+    #root:empty::before{content:"React yuklanmoqda…";display:block;padding:48px;text-align:center;color:var(--muted)}
+  </style>
+  <!-- React 18 (UMD) + react-router-dom v6 (UMD) + Babel (JSX'ni brauzerda o'giradi — faqat o'quv maqsadida).
+       Haqiqiy loyihada: npm create vite@latest → npm i react-router-dom -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://cdn.jsdelivr.net/npm/@remix-run/router@1.15.3/dist/router.umd.min.js" crossorigin></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-router@6.22.3/dist/umd/react-router.production.min.js" crossorigin></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-router-dom@6.22.3/dist/umd/react-router-dom.production.min.js" crossorigin></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#root">Asosiy kontentga o'tish</a>
+  <div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useMemo } = React;
+const { HashRouter, Routes, Route, Link, NavLink, useParams, useNavigate } = ReactRouterDOM;
+
+try { const t = localStorage.getItem('kx_theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+
+/* ============ 7.3 Shadcn uslubidagi Button: cn() + variantlar ============
+   Shadcn = "copy & own": komponent kodi loyihangizga ko'chiriladi va siz egasiz.
+   Radix — a11y, Tailwind — stil. Bu yerda o'sha g'oya oddiy CSS bilan. */
+const cn = (...classes) => classes.filter(Boolean).join(' ');
+const buttonVariants = {
+  variant: { default: 'btn-primary', outline: 'btn-secondary', ghost: 'btn-ghost' },
+  size: { default: '', sm: 'btn-sm', icon: 'btn-icon' },
+};
+function Button({ variant = 'default', size = 'default', className, ...props }) {
+  return <button type="button" className={cn('btn', buttonVariants.variant[variant], buttonVariants.size[size], className)} {...props} />;
+}
+
+/* ============ 7.1 Komponent + props (faqat o'qiladi, oqim yuqoridan pastga) ============ */
+function BookCard({ book, isFav, onToggleFav }) {
+  return (
+    <article className="book">
+      <Link to={`/kitob/${book.id}`} className="book-cover" aria-label={`${book.title} sahifasi`}>
+        <img src={book.cover} alt={`"${book.title}" muqovasi`} loading="lazy" width="240" height="340" />
+      </Link>
+      <div className="book-body">
+        <h3 className="book-title">{book.title}</h3>
+        <p className="book-author">{book.author}</p>
+        <div className="book-meta">
+          <span className={cn('badge', book.copies === 0 && 'out')}>{book.copies ? `${book.copies} ta bo'sh` : 'Band'}</span>
+          <Button size="sm" variant={isFav ? 'default' : 'outline'} aria-pressed={isFav} onClick={() => onToggleFav(book.id)}>
+            {isFav ? '★ Tanlangan' : '☆ Tanlash'}
+          </Button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function useBooks() {
+  const [state, setState] = useState({ loading: true, error: null, books: [] });
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const res = await fetch('data/books.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);        // 404 — reject emas, o'zimiz tekshiramiz
+        const books = await res.json();
+        if (alive) setState({ loading: false, error: null, books });
+      } catch (e) { if (alive) setState({ loading: false, error: e.message, books: [] }); }
+    })();
+    return () => { alive = false; };          // cleanup
+  }, []);
+  return state;
+}
+
+/* ============ 7.1 State: useState + immutable yangilash ============ */
+function Home({ books, favs, setFavs }) {
+  const [query, setQuery] = useState('');
+  const list = useMemo(() => books.filter(b => (b.title + b.author).toLowerCase().includes(query.toLowerCase())), [books, query]);
+  // Oldingi qiymatga tayanib: setX(prev => ...) va spread bilan YANGI massiv
+  const toggleFav = id => setFavs(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
+  return (
+    <section>
+      <p className="eyebrow">React · komponent, props, state</p>
+      <h1 style={{ fontSize: 'var(--fs-2xl)' }}>Katalog <span className="text-muted" style={{ fontSize: '1rem' }}>({list.length})</span></h1>
+      <div className="search" style={{ marginTop: 0, marginBottom: 24 }}>
+        <label htmlFor="rq" className="sr-only">Qidirish</label>
+        <input id="rq" value={query} onChange={e => setQuery(e.target.value)} placeholder="Kitob yoki muallif…" />
+        {query && <Button variant="ghost" size="sm" onClick={() => setQuery('')}>Tozalash</Button>}
+      </div>
+      <div className="cols-auto">
+        {list.map(b => <BookCard key={b.id} book={b} isFav={favs.includes(b.id)} onToggleFav={toggleFav} />)}
+      </div>
+      {!list.length && <p className="empty">Hech narsa topilmadi.</p>}
+    </section>
+  );
+}
+
+/* ============ 7.2 Dinamik marshrut: /kitob/:id + useParams + useNavigate ============ */
+function BookPage({ books }) {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const book = books.find(b => b.id === Number(id));
+  if (!book) return <NotFound />;
+  return (
+    <section className="grid-ui gap-4" style={{ gridTemplateColumns: 'minmax(0,220px) 1fr' }}>
+      <img src={book.cover} alt={`"${book.title}" muqovasi`} className="rounded-xl shadow" width="240" height="340" />
+      <div>
+        <p className="eyebrow">{book.genre} · {book.year}</p>
+        <h1 style={{ fontSize: 'var(--fs-2xl)' }}>{book.title}</h1>
+        <p className="lead">{book.author}</p>
+        <p className="text-muted">Marshrut parametri: <code>id = {id}</code></p>
+        <div className="flex gap-2 wrap mt-4">
+          <Button onClick={() => navigate(-1)}>← Orqaga</Button>
+          <Button variant="outline" onClick={() => navigate(`/kitob/${(book.id % books.length) + 1}`)}>Keyingi kitob →</Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============ 8.1 REST va GraphQL so'rovlari namoyishi ============ */
+function ApiPage({ books }) {
+  const [genre, setGenre] = useState('Roman');
+  const [fields, setFields] = useState(['title', 'author']);
+  const all = ['title', 'author', 'year', 'genre', 'copies'];
+  const query = `query {\n  books(genre: "${genre}") {\n    ${fields.join('\n    ')}\n  }\n}`;
+  const result = { data: { books: books.filter(b => b.genre === genre).map(b => Object.fromEntries(fields.map(f => [f, b[f]]))) } };
+  const toggle = f => setFields(prev => prev.includes(f) ? prev.filter(x => x !== f) : [...prev, f]);
+  return (
+    <section>
+      <p className="eyebrow">8.1 REST va GraphQL</p>
+      <h1 style={{ fontSize: 'var(--fs-2xl)' }}>Faqat kerakli maydonlar</h1>
+      <p className="text-muted">REST'da <code>GET /api/books</code> hamma maydonni qaytaradi (over-fetching). GraphQL'da klient o'zi tanlaydi — maydonlarni bosib ko'ring.</p>
+      <div className="flex gap-2 wrap mt-4" role="group" aria-label="Maydonlar">
+        {all.map(f => <button key={f} type="button" className="chip" aria-pressed={fields.includes(f)} onClick={() => toggle(f)}>{f}</button>)}
+      </div>
+      <div className="flex gap-2 wrap mt-2" role="group" aria-label="Janr">
+        {[...new Set(books.map(b => b.genre))].map(g => <Button key={g} size="sm" variant={g === genre ? 'default' : 'ghost'} onClick={() => setGenre(g)}>{g}</Button>)}
+      </div>
+      <div className="grid-ui gap-3 mt-4" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))' }}>
+        <pre className="code" aria-label="GraphQL so'rov">{query}</pre>
+        <pre className="code" aria-label="Javob">{JSON.stringify(result, null, 2)}</pre>
+      </div>
+      <div className="table-wrap mt-6"><table>
+        <thead><tr><th>CRUD</th><th>HTTP</th><th>Endpoint</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Create</td><td>POST</td><td>/api/reservations</td><td>201 Created</td></tr>
+          <tr><td>Read</td><td>GET</td><td>/api/books/:id</td><td>200 / 404</td></tr>
+          <tr><td>Update</td><td>PATCH</td><td>/api/reservations/:id</td><td>200</td></tr>
+          <tr><td>Delete</td><td>DELETE</td><td>/api/reservations/:id</td><td>204 No Content</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  );
+}
+
+function NotFound() {
+  return (
+    <section className="empty" style={{ padding: 64 }}>
+      <p style={{ font: '650 4rem/1 var(--font-display)', margin: '0 auto 8px', color: 'var(--accent)' }}>404</p>
+      <p style={{ margin: '0 auto 16px' }}>Bunday sahifa yo'q.</p>
+      <Link className="btn btn-secondary" to="/">Katalogga qaytish</Link>
+    </section>
+  );
+}
+
+function Navbar({ favCount }) {
+  return (
+    <header className="site-header">
+      <div className="container nav-bar">
+        <a className="logo" href="index.html"><span className="logo-mark" aria-hidden="true">⚛</span><span>Kitob<b>Xona</b></span></a>
+        <nav aria-label="React menyu" className="flex gap-2 wrap" style={{ marginLeft: 'auto' }}>
+          <NavLink to="/" end className={({ isActive }) => cn('navlink', isActive && 'active')}>Katalog</NavLink>
+          <NavLink to="/api" className={({ isActive }) => cn('navlink', isActive && 'active')}>API</NavLink>
+          <NavLink to="/yoq-sahifa" className={({ isActive }) => cn('navlink', isActive && 'active')}>404</NavLink>
+          <a className="navlink" href="index.html">← Asosiy ilova</a>
+        </nav>
+        <span className="badge" aria-live="polite">★ {favCount}</span>
+      </div>
+    </header>
+  );
+}
+
+/* ============ 7.2 BrowserRouter → Routes → Route (path + element) ============
+   Statik hostingda HashRouter ishlatildi (#/kitob/1). Server sozlansa — BrowserRouter. */
+function App() {
+  const { loading, error, books } = useBooks();
+  const [favs, setFavs] = useState([]);
+  return (
+    <HashRouter>
+      <Navbar favCount={favs.length} />
+      <main id="main" className="container section">
+        {loading && <p className="status-line"><span className="dots"><i></i><i></i><i></i></span> Yuklanmoqda…</p>}
+        {error && <p className="empty">Xato: {error}</p>}
+        {!loading && !error && (
+          <Routes>
+            <Route path="/" element={<Home books={books} favs={favs} setFavs={setFavs} />} />
+            <Route path="/kitob/:id" element={<BookPage books={books} />} />
+            <Route path="/api" element={<ApiPage books={books} />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        )}
+      </main>
+    </HashRouter>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

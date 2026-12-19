@@ -1,0 +1,110 @@
+[
+ {
+  "id": 1,
+  "title": "Oʻtkan kunlar",
+  "author": "Abdulla Qodiriy",
+  "genre": "Roman",
+  "year": 1926,
+  "copies": 3,
+  "cover": "img/cover-1.svg"
+ },
+ {
+  "id": 2,
+  "title": "Mehrobdan chayon",
+  "author": "Abdulla Qodiriy",
+  "genre": "Roman",
+  "year": 1929,
+  "copies": 2,
+  "cover": "img/cover-2.svg"
+ },
+ {
+  "id": 3,
+  "title": "Kecha va kunduz",
+  "author": "Choʻlpon",
+  "genre": "Roman",
+  "year": 1936,
+  "copies": 0,
+  "cover": "img/cover-3.svg"
+ },
+ {
+  "id": 4,
+  "title": "Sariq devni minib",
+  "author": "Xudoyberdi Toʻxtaboyev",
+  "genre": "Bolalar",
+  "year": 1968,
+  "copies": 4,
+  "cover": "img/cover-4.svg"
+ },
+ {
+  "id": 5,
+  "title": "Shum bola",
+  "author": "Gʻafur Gʻulom",
+  "genre": "Qissa",
+  "year": 1936,
+  "copies": 5,
+  "cover": "img/cover-5.svg"
+ },
+ {
+  "id": 6,
+  "title": "Dunyoning ishlari",
+  "author": "Oʻtkir Hoshimov",
+  "genre": "Qissa",
+  "year": 1982,
+  "copies": 2,
+  "cover": "img/cover-6.svg"
+ },
+ {
+  "id": 7,
+  "title": "Ikki eshik orasi",
+  "author": "Oʻtkir Hoshimov",
+  "genre": "Roman",
+  "year": 1986,
+  "copies": 1,
+  "cover": "img/cover-7.svg"
+ },
+ {
+  "id": 8,
+  "title": "Yulduzli tunlar",
+  "author": "Pirimqul Qodirov",
+  "genre": "Roman",
+  "year": 1978,
+  "copies": 3,
+  "cover": "img/cover-8.svg"
+ },
+ {
+  "id": 9,
+  "title": "Alpomish",
+  "author": "Xalq dostoni",
+  "genre": "Doston",
+  "year": 1939,
+  "copies": 2,
+  "cover": "img/cover-9.svg"
+ },
+ {
+  "id": 10,
+  "title": "Kichik shahzoda",
+  "author": "Antuan de Sent-Ekzyuperi",
+  "genre": "Jahon adabiyoti",
+  "year": 1943,
+  "copies": 6,
+  "cover": "img/cover-10.svg"
+ },
+ {
+  "id": 11,
+  "title": "Alkimyogar",
+  "author": "Paulo Koelo",
+  "genre": "Jahon adabiyoti",
+  "year": 1988,
+  "copies": 0,
+  "cover": "img/cover-11.svg"
+ },
+ {
+  "id": 12,
+  "title": "Ufq",
+  "author": "Said Ahmad",
+  "genre": "Roman",
+  "year": 1964,
+  "copies": 2,
+  "cover": "img/cover-12.svg"
+ }
+]

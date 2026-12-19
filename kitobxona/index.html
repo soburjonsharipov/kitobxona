@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <!-- 5.2 viewport meta — responsiv dizayn sharti -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KitobXona — maktab kutubxonasi: kitobni 2 daqiqada toping va band qiling</title>
+  <meta name="claude:search" content="Maktab kutubxonasi uchun kitob qidirish va band qilish veb-ilovasi. Katalogni janr bo'yicha filtrlash, kitobni telefon raqam bilan band qilish, bron kunlarini o'zgartirish, izoh qoldirish mumkin. Iliq qog'oz fon va siyoh ko'k uslubidagi UX/UI va front-end o'quv loyihasi.">
+  <meta name="description" content="KitobXona — 6-maktab kutubxonasi uchun kitob qidirish va band qilish ilovasi. UX/UI va Front-end yakuniy loyihasi.">
+  <meta name="theme-color" content="#1B2B4B">
+  <!-- 9.3 CSP: skriptlar faqat o'z domenimizdan (inline skript taqiqlangan) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5/index.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 6.3 type="module" — ES modullar; avtomatik defer -->
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Asosiy kontentga o'tish</a>
+
+  <!-- 5.1 Semantik landmarklar: header, nav, main, aside, footer -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="logo" href="index.html" aria-label="KitobXona — bosh sahifa">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M9 7h6"/></svg>
+        </span><span>Kitob<b>Xona</b></span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menyuni ochish/yopish">
+      <label for="nav-toggle" class="hamburger" aria-hidden="true"><span></span></label>
+      <nav class="main-nav" aria-label="Asosiy menyu">
+        <ul>
+          <li><a href="#katalog" aria-current="page">Katalog</a></li>
+          <li><a href="#bronlar">Bronlarim</a></li>
+          <li><a href="#izohlar">Izohlar</a></li>
+          <li><a href="#savollar">Savollar</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-icon btn-ghost" id="theme-btn" type="button" aria-label="Qorong'i rejimni yoqish" title="Mavzu (tun/kun)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO: vizion (1.1) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">6-maktab kutubxonasi</p>
+          <h1 id="hero-title">Kerakli kitobni <em>2 daqiqada</em> toping va band qiling</h1>
+          <p class="lead">Navbatsiz, qog'ozsiz. Kitob bo'shmi — darhol ko'rasiz, band qilasiz, tanaffusda olib ketasiz.</p>
+
+          <form class="search" role="search" id="search-form">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label for="q" class="sr-only">Kitob yoki muallif nomi</label>
+            <input id="q" name="q" type="search" placeholder="Kitob yoki muallif: masalan, Qodiriy" autocomplete="off">
+            <kbd aria-hidden="true">/</kbd>
+          </form>
+
+          <dl class="kpi-row">
+            <div class="kpi"><dt class="sr-only">Kitoblar soni</dt><dd style="margin:0"><b id="kpi-books">—</b><span>kitob katalogda</span></dd></div>
+            <div class="kpi"><dt class="sr-only">Bo'sh nusxalar</dt><dd style="margin:0"><b id="kpi-free">—</b><span>bo'sh nusxa</span></dd></div>
+            <div class="kpi"><dt class="sr-only">Maqsad</dt><dd style="margin:0"><b>6 → 2</b><span>daqiqa: qidiruvdan bron'gacha</span></dd></div>
+          </dl>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <img src="img/cover-1.svg" alt="" width="180" height="255">
+          <img src="img/cover-10.svg" alt="" width="200" height="283">
+          <img src="img/cover-4.svg" alt="" width="180" height="255">
+        </div>
+      </div>
+    </section>
+
+    <!-- KATALOG -->
+    <section class="section" id="katalog" aria-labelledby="katalog-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Katalog</p>
+            <h2 id="katalog-title">Barcha kitoblar</h2>
+          </div>
+          <div class="chips" id="filters" role="group" aria-label="Janr bo'yicha filtr">
+            <!-- JS orqali to'ldiriladi -->
+          </div>
+        </div>
+        <p class="status-line" id="status" role="status" aria-live="polite"></p>
+        <div class="grid book-grid" id="book-grid" aria-busy="true"></div>
+      </div>
+    </section>
+
+    <!-- BRONLAR + STATISTIKA -->
+    <section class="section" id="bronlar" aria-labelledby="bron-title">
+      <div class="container grid">
+        <article class="panel col-main">
+          <p class="eyebrow">Mening bronlarim</p>
+          <h2 id="bron-title">Band qilingan kitoblar</h2>
+          <p class="muted" id="bron-summary">Hali hech narsa band qilinmagan. Katalogdan kitob tanlang.</p>
+          <ul class="reserve-list" id="reserve-list"></ul>
+        </article>
+
+        <aside class="panel col-side" aria-labelledby="stats-title">
+          <p class="eyebrow">Statistika</p>
+          <h2 id="stats-title" style="font-size:var(--fs-xl)">Kutubxona raqamlarda</h2>
+          <p class="muted">Bu bo'lim kodi kerak bo'lgandagina yuklanadi (lazy loading).</p>
+          <button class="btn btn-secondary btn-block" id="stats-btn" type="button">Statistikani hisoblash</button>
+          <div id="stats-out" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- IZOHLAR (XSS himoyasi, CSRF) -->
+    <section class="section" id="izohlar" aria-labelledby="izoh-title">
+      <div class="container grid">
+        <div class="col-main">
+          <p class="eyebrow">O'quvchilar fikri</p>
+          <h2 id="izoh-title">Izohlar</h2>
+          <ul class="comments" id="comments" aria-live="polite"></ul>
+        </div>
+        <form class="panel col-side" id="comment-form" novalidate aria-labelledby="cf-title">
+          <h3 id="cf-title">Izoh qoldiring</h3>
+          <input type="hidden" name="csrf" id="csrf">
+          <div class="field">
+            <label for="c-name">Ismingiz</label>
+            <input class="input" id="c-name" name="name" autocomplete="given-name" required aria-describedby="c-name-err">
+            <span class="field-error" id="c-name-err"></span>
+          </div>
+          <div class="field">
+            <label for="c-text">Izoh</label>
+            <textarea class="input" id="c-text" name="text" maxlength="300" required aria-describedby="c-text-hint c-text-err"></textarea>
+            <span class="counter" id="c-text-hint">0 / 300</span>
+            <span class="field-error" id="c-text-err"></span>
+          </div>
+          <div style="display:flex;gap:var(--s-2);flex-wrap:wrap">
+            <button class="btn btn-primary" type="submit" id="c-submit">Yuborish</button>
+            <button class="btn btn-ghost" type="button" id="c-save" title="Ctrl+S">Qoralamani saqlash <kbd style="opacity:.6;font-size:11px">Ctrl+S</kbd></button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="savollar" aria-labelledby="faq-title">
+      <div class="container grid">
+        <div class="col-side">
+          <p class="eyebrow">Yordam</p>
+          <h2 id="faq-title">Ko'p beriladigan savollar</h2>
+          <p class="muted">Javob topmadingizmi? Pastdagi ✎ tugmasi orqali yozing.</p>
+        </div>
+        <div class="col-main accordion" id="faq">
+          <div class="acc-item">
+            <h3><button class="acc-btn" aria-expanded="false" aria-controls="faq-1" id="faq-b1">Kitobni necha kunga olsam bo'ladi?<span class="plus" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-1" role="region" aria-labelledby="faq-b1"><div><p>Odatda 7 kun. "Bronlarim" bo'limida + / − tugmalari bilan 1 kundan 14 kungacha o'zgartirishingiz mumkin.</p></div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-btn" aria-expanded="false" aria-controls="faq-2" id="faq-b2">Bron qilingan kitobni qachon olaman?<span class="plus" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-2" role="region" aria-labelledby="faq-b2"><div><p>Istalgan tanaffusda kutubxonachiga ismingizni ayting — kitob tayyorlab qo'yiladi. Bron 2 kun saqlanadi.</p></div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-btn" aria-expanded="false" aria-controls="faq-3" id="faq-b3">Nusxa qolmagan bo'lsa nima qilaman?<span class="plus" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-3" role="region" aria-labelledby="faq-b3"><div><p>Kartochkada "Band" yozuvi chiqadi. Izohlar bo'limida so'rov qoldiring — yangi nusxalar olinganda e'lon qilamiz.</p></div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-btn" aria-expanded="false" aria-controls="faq-4" id="faq-b4">Telefon raqamim nima uchun kerak?<span class="plus" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="faq-4" role="region" aria-labelledby="faq-b4"><div><p>Faqat kitob tayyor bo'lganda xabar berish uchun. Raqam hech kimga ko'rsatilmaydi.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid footer-grid">
+      <div>
+        <a class="logo" href="index.html"><span>Kitob<b>Xona</b></span></a>
+        <p class="muted" style="margin-top:var(--s-3)">UX/UI va Front-end fanidan chorak yakuniy loyihasi. Muallif: Sobirjon Sharipov.</p>
+      </div>
+      <nav aria-label="Loyiha hujjatlari">
+        <h2>Hujjatlar</h2>
+        <ul><li><a href="ux.html">UX strategiya va tadqiqot</a></li><li><a href="ux.html#flow">User flow</a></li><li><a href="ux.html#test">Usability test</a></li></ul>
+      </nav>
+      <nav aria-label="Dizayn">
+        <h2>Dizayn</h2>
+        <ul><li><a href="design.html#rang">Ranglar</a></li><li><a href="design.html#grid">Grid</a></li><li><a href="design.html#tugma">Tugmalar</a></li></ul>
+      </nav>
+      <div>
+        <h2>Aloqa</h2>
+        <ul><li>Kutubxona: 1-qavat</li><li>Du–Ju, 08:00–16:00</li></ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bron oynasi (dialog) -->
+  <dialog id="reserve-dialog" aria-labelledby="rd-title">
+    <form method="dialog" class="dialog-body" id="reserve-form" novalidate>
+      <div class="dialog-head">
+        <img id="rd-cover" src="" alt="" width="64" height="90">
+        <div>
+          <h2 id="rd-title" style="font-size:var(--fs-xl);margin-bottom:4px">Kitobni band qilish</h2>
+          <p class="muted" id="rd-book" style="margin:0"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="r-name">Ism va familiya</label>
+        <input class="input" id="r-name" name="name" autocomplete="name" required aria-describedby="r-name-err">
+        <span class="field-error" id="r-name-err"></span>
+      </div>
+      <div class="field">
+        <label for="r-phone">Telefon raqam</label>
+        <input class="input" id="r-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="+998 90 123 45 67" required aria-describedby="r-phone-hint r-phone-err">
+        <span class="hint" id="r-phone-hint">Faqat raqam yozing — format avtomatik qo'yiladi.</span>
+        <span class="field-error" id="r-phone-err"></span>
+      </div>
+      <div style="display:flex;gap:var(--s-2);justify-content:flex-end;margin-top:var(--s-4)">
+        <button class="btn btn-ghost" value="cancel" type="button" id="rd-cancel">Bekor qilish</button>
+        <button class="btn btn-primary" type="submit" id="rd-submit">Band qilish</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 10.2 Ilova ichidagi feedback vidjeti -->
+  <button class="fab" id="feedback-btn" type="button" aria-label="Fikr bildirish" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+  <dialog id="feedback" aria-labelledby="fb-title">
+    <form method="dialog" class="dialog-body" id="feedback-form">
+      <h2 id="fb-title" style="font-size:var(--fs-xl)">Ilova sizga qulaymi?</h2>
+      <fieldset style="border:0;padding:0;margin:0 0 var(--s-3)">
+        <legend class="sr-only">Baholang</legend>
+        <div class="rating">
+          <label><input type="radio" name="rate" value="1"><span aria-label="Yomon">😞</span></label>
+          <label><input type="radio" name="rate" value="2"><span aria-label="O'rtacha">😐</span></label>
+          <label><input type="radio" name="rate" value="3"><span aria-label="Yaxshi">🙂</span></label>
+          <label><input type="radio" name="rate" value="4"><span aria-label="Zo'r">🤩</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="fb-text">Nimani yaxshilash kerak? <span class="muted">(ixtiyoriy)</span></label>
+        <textarea class="input" id="fb-text" maxlength="200"></textarea>
+      </div>
+      <div style="display:flex;gap:var(--s-2);justify-content:flex-end">
+        <button class="btn btn-ghost" type="button" id="fb-close">Yopish</button>
+        <button class="btn btn-primary" type="submit" id="fb-send" disabled>Yuborish</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
+
+  <!-- Kartochka shabloni: JS uni klonlaydi va textContent bilan to'ldiradi (XSS xavfsiz) -->
+  <template id="book-tpl">
+    <article class="book">
+      <div class="book-cover"><img loading="lazy" decoding="async" width="240" height="340" alt=""></div>
+      <div class="book-body">
+        <h3 class="book-title"></h3>
+        <p class="book-author"></p>
+        <div class="book-meta">
+          <span class="badge"></span>
+          <button class="btn btn-primary btn-sm" type="button" data-action="reserve">Band qilish</button>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
